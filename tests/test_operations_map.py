@@ -16,7 +16,7 @@ OPERATIONS = load_operations()
 
 def test_expected_total_count() -> None:
     # Tracks the current spec snapshot across all 20 services.
-    assert len(OPERATIONS) == 803
+    assert len(OPERATIONS) == 876
 
 
 def test_all_services_present() -> None:

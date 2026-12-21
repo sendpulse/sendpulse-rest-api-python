@@ -1,6 +1,6 @@
 """Operation map fragment for "telegram" — GENERATED, do not edit by hand.
 
-Regenerate with the sdk-generator. 43 operations.
+Regenerate with the sdk-generator. 52 operations.
 """
 
 OPERATIONS = {
@@ -19,6 +19,16 @@ OPERATIONS = {
         'path': '/telegram/bots',
         'params': {},
     },
+    'telegram.campaigns.estimateCampaign': {
+        'method': 'POST',
+        'path': '/telegram/campaigns/estimate',
+        'params': {},
+    },
+    'telegram.campaigns.filterCampaigns': {
+        'method': 'POST',
+        'path': '/telegram/campaigns/filter',
+        'params': {},
+    },
     'telegram.campaigns.getCampaignRecipients': {
         'method': 'GET',
         'path': '/telegram/campaigns/recipients',
@@ -29,6 +39,11 @@ OPERATIONS = {
         'path': '/telegram/campaigns/report',
         'params': {'id': 'string!'},
     },
+    'telegram.campaigns.getCampaigns': {
+        'method': 'GET',
+        'path': '/telegram/campaigns',
+        'params': {},
+    },
     'telegram.campaigns.sendCampaign': {
         'method': 'POST',
         'path': '/telegram/campaigns/send',
@@ -37,7 +52,7 @@ OPERATIONS = {
     'telegram.chats.getChatMessages': {
         'method': 'GET',
         'path': '/telegram/chats/messages',
-        'params': {'contact_id': 'string!'},
+        'params': {'contact_id': 'string!', 'size': 'int', 'skip': 'int'},
     },
     'telegram.chats.getChats': {
         'method': 'GET',
@@ -132,7 +147,7 @@ OPERATIONS = {
     'telegram.contacts.getContactsByVariable': {
         'method': 'GET',
         'path': '/telegram/contacts/getByVariable',
-        'params': {'variable_id': 'string', 'variable_name': 'string', 'bot_id': 'string', 'variable_value': 'string!'},
+        'params': {'variable_id': 'string', 'variable_name': 'string', 'bot_id': 'string', 'variable_value': 'string!', 'size': 'int', 'skip': 'int'},
     },
     'telegram.contacts.markContactMessagesRead': {
         'method': 'PUT',
@@ -189,10 +204,30 @@ OPERATIONS = {
         'path': '/telegram/contacts/updateNote',
         'params': {},
     },
+    'telegram.flows.createFlow': {
+        'method': 'POST',
+        'path': '/telegram/flows/create',
+        'params': {},
+    },
+    'telegram.flows.getFlow': {
+        'method': 'GET',
+        'path': '/telegram/flows/get',
+        'params': {'bot_id': 'string!', 'flow_id': 'string!'},
+    },
+    'telegram.flows.getFlowBlockSchema': {
+        'method': 'GET',
+        'path': '/telegram/flows/blockSchema',
+        'params': {'type': 'string!', 'kinds': 'string', 'buttons': 'string', 'action': 'string', 'v': 'int'},
+    },
+    'telegram.flows.getFlowSchema': {
+        'method': 'GET',
+        'path': '/telegram/flows/schema',
+        'params': {'v': 'int'},
+    },
     'telegram.flows.getFlows': {
         'method': 'GET',
         'path': '/telegram/flows',
-        'params': {'bot_id': 'string!'},
+        'params': {'bot_id': 'string!', 'size': 'int', 'skip': 'int'},
     },
     'telegram.flows.runFlow': {
         'method': 'POST',
@@ -204,15 +239,25 @@ OPERATIONS = {
         'path': '/telegram/flows/runByTrigger',
         'params': {},
     },
+    'telegram.flows.updateFlow': {
+        'method': 'POST',
+        'path': '/telegram/flows/update',
+        'params': {},
+    },
     'telegram.tags.getTags': {
         'method': 'GET',
         'path': '/telegram/tags',
-        'params': {'bot_id': 'string!'},
+        'params': {'bot_id': 'string!', 'size': 'int', 'skip': 'int'},
     },
     'telegram.triggers.getTriggers': {
         'method': 'GET',
         'path': '/telegram/triggers',
         'params': {'bot_id': 'string!'},
+    },
+    'telegram.variables.createVariable': {
+        'method': 'POST',
+        'path': '/telegram/variables/create',
+        'params': {},
     },
     'telegram.variables.getVariables': {
         'method': 'GET',

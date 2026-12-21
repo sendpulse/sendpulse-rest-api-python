@@ -1,9 +1,14 @@
 """Operation map fragment for "email" — GENERATED, do not edit by hand.
 
-Regenerate with the sdk-generator. 55 operations.
+Regenerate with the sdk-generator. 56 operations.
 """
 
 OPERATIONS = {
+    'email.account.getUserInfo': {
+        'method': 'GET',
+        'path': '/user/info',
+        'params': {},
+    },
     'email.balance.getBalance': {
         'method': 'GET',
         'path': '/balance',
