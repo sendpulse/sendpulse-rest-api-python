@@ -1,5 +1,5 @@
 # GENERATED IDE/type-checker stubs — not imported at runtime. Do not edit by hand.
-# Regenerate with generate_stubs.py. 803 operations.
+# Regenerate with generate_stubs.py. 876 operations.
 from __future__ import annotations
 
 from typing import Any
@@ -593,7 +593,7 @@ class _CrmBoards:
         """POST /crm/v1/boards/{boardId}/steps
 
         Params:
-          boardId: string [path] (required)
+          boardId: int [path] (required)
         """
         ...
 
@@ -601,7 +601,7 @@ class _CrmBoards:
         """GET /crm/v1/boards/{boardId}
 
         Params:
-          boardId: string [path] (required)
+          boardId: int [path] (required)
         """
         ...
 
@@ -622,7 +622,7 @@ class _CrmBoards:
         """PUT /crm/v1/boards/{boardId}
 
         Params:
-          boardId: string [path] (required)
+          boardId: int [path] (required)
         """
         ...
 
@@ -657,7 +657,7 @@ class _CrmComments:
         """POST /crm/v1/contacts/{contactId}/comments
 
         Params:
-          contactId: string [path] (required)
+          contactId: int [path] (required)
         """
         ...
 
@@ -665,7 +665,7 @@ class _CrmComments:
         """POST /crm/v1/deals/{dealId}/comments
 
         Params:
-          dealId: string [path] (required)
+          dealId: int [path] (required)
         """
         ...
 
@@ -673,7 +673,7 @@ class _CrmComments:
         """POST /crm/v1/tasks/{taskId}/comments
 
         Params:
-          taskId: string [path] (required)
+          taskId: int [path] (required)
         """
         ...
 
@@ -1233,7 +1233,7 @@ class _CrmContacts:
         """GET /crm/v1/contacts/{contactId}
 
         Params:
-          contactId: string [path] (required)
+          contactId: int [path] (required)
         """
         ...
 
@@ -1275,7 +1275,7 @@ class _CrmContacts:
         """GET /crm/v1/contacts/{contactId}/deals
 
         Params:
-          contactId: string [path] (required)
+          contactId: int [path] (required)
         """
         ...
 
@@ -1301,7 +1301,7 @@ class _CrmContacts:
         """PUT /crm/v1/contacts/{contactId}
 
         Params:
-          contactId: string [path] (required)
+          contactId: int [path] (required)
         """
         ...
 
@@ -1448,7 +1448,7 @@ class _CrmDealContacts:
         """GET /crm/v1/deals/{dealId}/contacts
 
         Params:
-          dealId: string [path] (required)
+          dealId: int [path] (required)
         """
         ...
 
@@ -1535,7 +1535,7 @@ class _CrmDeals:
         """POST /crm/v1/deals/{dealId}/change-pipeline
 
         Params:
-          dealId: string [path] (required)
+          dealId: int [path] (required)
         """
         ...
 
@@ -1564,7 +1564,7 @@ class _CrmDeals:
         """GET /crm/v1/deals/{dealId}
 
         Params:
-          dealId: string [path] (required)
+          dealId: int [path] (required)
         """
         ...
 
@@ -1595,7 +1595,7 @@ class _CrmDeals:
         """PUT /crm/v1/deals/{dealId}
 
         Params:
-          dealId: string [path] (required)
+          dealId: int [path] (required)
         """
         ...
 
@@ -1756,7 +1756,7 @@ class _CrmPipelineSteps:
         """POST /crm/v1/pipelines/{pipelineId}/steps
 
         Params:
-          pipelineId: string [path] (required)
+          pipelineId: int [path] (required)
         """
         ...
 
@@ -2154,7 +2154,7 @@ class _CrmTasks:
         """GET /crm/v1/tasks/{taskId}
 
         Params:
-          taskId: string [path] (required)
+          taskId: int [path] (required)
         """
         ...
 
@@ -2193,7 +2193,7 @@ class _CrmTasks:
         """PUT /crm/v1/tasks/{taskId}
 
         Params:
-          taskId: string [path] (required)
+          taskId: int [path] (required)
         """
         ...
 
@@ -2945,6 +2945,12 @@ class Edu:
     tags: _EduTags
     tests: _EduTests
 
+class _EmailAccount:
+    def getUserInfo(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /user/info
+        """
+        ...
+
 class _EmailBalance:
     def getBalance(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """GET /balance
@@ -3361,6 +3367,7 @@ class _EmailTemplates:
         ...
 
 class Email:
+    account: _EmailAccount
     balance: _EmailBalance
     blacklist: _EmailBlacklist
     campaigns: _EmailCampaigns
@@ -3391,6 +3398,16 @@ class _FacebookBots:
         ...
 
 class _FacebookCampaigns:
+    def estimateCampaign(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /messenger/campaigns/estimate
+        """
+        ...
+
+    def filterCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /messenger/campaigns/filter
+        """
+        ...
+
     def getCampaignRecipients(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /messenger/campaigns/recipients
 
@@ -3404,6 +3421,11 @@ class _FacebookCampaigns:
 
         Params:
           id: string [query] (required)
+        """
+        ...
+
+    def getCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /messenger/campaigns
         """
         ...
 
@@ -3597,6 +3619,39 @@ class _FacebookContacts:
         ...
 
 class _FacebookFlows:
+    def createFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /messenger/flows/create
+        """
+        ...
+
+    def getFlow(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /messenger/flows/get
+
+        Params:
+          bot_id: string [query] (required)
+          flow_id: string [query] (required)
+        """
+        ...
+
+    def getFlowBlockSchema(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /messenger/flows/blockSchema
+
+        Params:
+          type: string [query] (required)
+          kinds: string [query]
+          action: string [query]
+          v: int [query]
+        """
+        ...
+
+    def getFlowSchema(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /messenger/flows/schema
+
+        Params:
+          v: int [query]
+        """
+        ...
+
     def getFlows(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /messenger/flows
 
@@ -3612,6 +3667,11 @@ class _FacebookFlows:
 
     def runFlowByTrigger(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /messenger/flows/runByTrigger
+        """
+        ...
+
+    def updateFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /messenger/flows/update
         """
         ...
 
@@ -3660,6 +3720,11 @@ class _FacebookTriggers:
         ...
 
 class _FacebookVariables:
+    def createVariable(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /messenger/variables/create
+        """
+        ...
+
     def getVariables(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /messenger/variables
 
@@ -3759,6 +3824,16 @@ class _InstagramBots:
         ...
 
 class _InstagramCampaigns:
+    def estimateCampaign(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /instagram/campaigns/estimate
+        """
+        ...
+
+    def filterCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /instagram/campaigns/filter
+        """
+        ...
+
     def getCampaignRecipients(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /instagram/campaigns/recipients
 
@@ -3772,6 +3847,11 @@ class _InstagramCampaigns:
 
         Params:
           id: string [query] (required)
+        """
+        ...
+
+    def getCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /instagram/campaigns
         """
         ...
 
@@ -3929,6 +4009,11 @@ class _InstagramContacts:
         """
         ...
 
+    def sendTyping(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /instagram/contacts/sendTyping
+        """
+        ...
+
     def setContactPauseAutomation(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /instagram/contacts/setPauseAutomation
         """
@@ -3955,6 +4040,39 @@ class _InstagramContacts:
         ...
 
 class _InstagramFlows:
+    def createFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /instagram/flows/create
+        """
+        ...
+
+    def getFlow(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /instagram/flows/get
+
+        Params:
+          bot_id: string [query] (required)
+          flow_id: string [query] (required)
+        """
+        ...
+
+    def getFlowBlockSchema(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /instagram/flows/blockSchema
+
+        Params:
+          type: string [query] (required)
+          kinds: string [query]
+          action: string [query]
+          v: int [query]
+        """
+        ...
+
+    def getFlowSchema(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /instagram/flows/schema
+
+        Params:
+          v: int [query]
+        """
+        ...
+
     def getFlows(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /instagram/flows
 
@@ -3970,6 +4088,11 @@ class _InstagramFlows:
 
     def runFlowByTrigger(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /instagram/flows/runByTrigger
+        """
+        ...
+
+    def updateFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /instagram/flows/update
         """
         ...
 
@@ -3992,6 +4115,11 @@ class _InstagramTriggers:
         ...
 
 class _InstagramVariables:
+    def createVariable(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /instagram/variables/create
+        """
+        ...
+
     def getVariables(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /instagram/variables
 
@@ -4206,6 +4334,39 @@ class _LiveChatContacts:
         ...
 
 class _LiveChatFlows:
+    def createFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /live-chat/flows/create
+        """
+        ...
+
+    def getFlow(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /live-chat/flows/get
+
+        Params:
+          bot_id: string [query] (required)
+          flow_id: string [query] (required)
+        """
+        ...
+
+    def getFlowBlockSchema(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /live-chat/flows/blockSchema
+
+        Params:
+          type: string [query] (required)
+          kinds: string [query]
+          action: string [query]
+          v: int [query]
+        """
+        ...
+
+    def getFlowSchema(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /live-chat/flows/schema
+
+        Params:
+          v: int [query]
+        """
+        ...
+
     def getFlows(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /live-chat/flows
 
@@ -4221,6 +4382,11 @@ class _LiveChatFlows:
 
     def runFlowByTrigger(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /live-chat/flows/runByTrigger
+        """
+        ...
+
+    def updateFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /live-chat/flows/update
         """
         ...
 
@@ -4243,6 +4409,11 @@ class _LiveChatTriggers:
         ...
 
 class _LiveChatVariables:
+    def createVariable(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /live-chat/variables/create
+        """
+        ...
+
     def getVariables(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /live-chat/variables
 
@@ -4393,6 +4564,8 @@ class _SmsCampaigns:
           body: string [query] (required)
           sender: string [query] (required)
           route: mixed [query]
+          unsubscribe_link: bool [query]
+          unsubscribe_lang: string [query]
         """
         ...
 
@@ -4401,6 +4574,17 @@ class _SmsCampaigns:
 
         Params:
           id: int [path] (required)
+        """
+        ...
+
+    def checkSmsBalanceForCampaign(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /sms/campaigns/check_available_by_price
+
+        Params:
+          sender: string [query] (required)
+          body: string [query] (required)
+          addressBookId: int [query]
+          phones: array [query]
         """
         ...
 
@@ -4419,6 +4603,7 @@ class _SmsCampaigns:
 
         Params:
           id: int [path] (required)
+          cur: string [query]
         """
         ...
 
@@ -4431,8 +4616,23 @@ class _SmsCampaigns:
         """
         ...
 
+    def getSmsCampaignsByPhone(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /sms/campaigns/list_by_phone
+
+        Params:
+          phone: string [query] (required)
+          limit: int [query]
+          offset: int [query]
+        """
+        ...
+
     def sendSmsToNumbers(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /sms/send
+        """
+        ...
+
+    def sendSmsTransactional(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /sms/transactional
         """
         ...
 
@@ -4444,6 +4644,14 @@ class _SmsCompliance:
 
     def getSmsBlacklist(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """GET /sms/black_list
+        """
+        ...
+
+    def getSmsBlacklistByNumbers(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /sms/black_list/by_numbers
+
+        Params:
+          phones: array [query] (required)
         """
         ...
 
@@ -4654,6 +4862,16 @@ class _TelegramBots:
         ...
 
 class _TelegramCampaigns:
+    def estimateCampaign(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /telegram/campaigns/estimate
+        """
+        ...
+
+    def filterCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /telegram/campaigns/filter
+        """
+        ...
+
     def getCampaignRecipients(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /telegram/campaigns/recipients
 
@@ -4670,6 +4888,11 @@ class _TelegramCampaigns:
         """
         ...
 
+    def getCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /telegram/campaigns
+        """
+        ...
+
     def sendCampaign(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /telegram/campaigns/send
         """
@@ -4681,6 +4904,8 @@ class _TelegramChats:
 
         Params:
           contact_id: string [query] (required)
+          size: int [query]
+          skip: int [query]
         """
         ...
 
@@ -4805,6 +5030,8 @@ class _TelegramContacts:
           variable_name: string [query]
           bot_id: string [query]
           variable_value: string [query] (required)
+          size: int [query]
+          skip: int [query]
         """
         ...
 
@@ -4870,11 +5097,47 @@ class _TelegramContacts:
         ...
 
 class _TelegramFlows:
+    def createFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /telegram/flows/create
+        """
+        ...
+
+    def getFlow(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /telegram/flows/get
+
+        Params:
+          bot_id: string [query] (required)
+          flow_id: string [query] (required)
+        """
+        ...
+
+    def getFlowBlockSchema(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /telegram/flows/blockSchema
+
+        Params:
+          type: string [query] (required)
+          kinds: string [query]
+          buttons: string [query]
+          action: string [query]
+          v: int [query]
+        """
+        ...
+
+    def getFlowSchema(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /telegram/flows/schema
+
+        Params:
+          v: int [query]
+        """
+        ...
+
     def getFlows(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /telegram/flows
 
         Params:
           bot_id: string [query] (required)
+          size: int [query]
+          skip: int [query]
         """
         ...
 
@@ -4888,12 +5151,19 @@ class _TelegramFlows:
         """
         ...
 
+    def updateFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /telegram/flows/update
+        """
+        ...
+
 class _TelegramTags:
     def getTags(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /telegram/tags
 
         Params:
           bot_id: string [query] (required)
+          size: int [query]
+          skip: int [query]
         """
         ...
 
@@ -4907,6 +5177,11 @@ class _TelegramTriggers:
         ...
 
 class _TelegramVariables:
+    def createVariable(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /telegram/variables/create
+        """
+        ...
+
     def getVariables(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /telegram/variables
 
@@ -4947,6 +5222,16 @@ class _TiktokBots:
         ...
 
 class _TiktokCampaigns:
+    def estimateCampaign(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /tiktok/campaigns/estimate
+        """
+        ...
+
+    def filterCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /tiktok/campaigns/filter
+        """
+        ...
+
     def getCampaignRecipients(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /tiktok/campaigns/recipients
 
@@ -4960,6 +5245,11 @@ class _TiktokCampaigns:
 
         Params:
           id: string [query] (required)
+        """
+        ...
+
+    def getCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /tiktok/campaigns
         """
         ...
 
@@ -5138,6 +5428,39 @@ class _TiktokContacts:
         ...
 
 class _TiktokFlows:
+    def createFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /tiktok/flows/create
+        """
+        ...
+
+    def getFlow(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /tiktok/flows/get
+
+        Params:
+          bot_id: string [query] (required)
+          flow_id: string [query] (required)
+        """
+        ...
+
+    def getFlowBlockSchema(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /tiktok/flows/blockSchema
+
+        Params:
+          type: string [query] (required)
+          kinds: string [query]
+          action: string [query]
+          v: int [query]
+        """
+        ...
+
+    def getFlowSchema(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /tiktok/flows/schema
+
+        Params:
+          v: int [query]
+        """
+        ...
+
     def getFlows(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /tiktok/flows
 
@@ -5153,6 +5476,11 @@ class _TiktokFlows:
 
     def runFlowByTrigger(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /tiktok/flows/runByTrigger
+        """
+        ...
+
+    def updateFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /tiktok/flows/update
         """
         ...
 
@@ -5175,6 +5503,11 @@ class _TiktokTriggers:
         ...
 
 class _TiktokVariables:
+    def createVariable(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /tiktok/variables/create
+        """
+        ...
+
     def getVariables(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /tiktok/variables
 
@@ -5276,6 +5609,22 @@ class _ViberCampaigns:
         """
         ...
 
+    def getViberAbTest(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /v2/viber-service/ab-tests/{id}
+
+        Params:
+          id: int [path] (required)
+        """
+        ...
+
+    def getViberAbTestByCampaign(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /v2/viber-service/ab-tests/by-task/{taskId}
+
+        Params:
+          taskId: int [path] (required)
+        """
+        ...
+
     def getViberCampaignStats(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /viber/task/{id}
 
@@ -5290,11 +5639,20 @@ class _ViberCampaigns:
         Params:
           limit: int [query]
           offset: int [query]
+          order_by: string [query]
         """
         ...
 
     def getViberRecipients(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /viber/task/{id}/recipients
+
+        Params:
+          id: int [path] (required)
+        """
+        ...
+
+    def setViberAbTestWinner(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """POST /v2/viber-service/ab-tests/{id}/winner
 
         Params:
           id: int [path] (required)
@@ -5332,6 +5690,18 @@ class _ViberConfiguration:
 
     def getViberSenders(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """GET /viber/senders
+
+        Params:
+          limit: int [query]
+          offset: int [query]
+        """
+        ...
+
+    def getViberTemplates(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /v2/viber-service/user-templates/list
+
+        Params:
+          sender_id: int [query]
         """
         ...
 
@@ -5361,6 +5731,16 @@ class _ViberChatbotBots:
         ...
 
 class _ViberChatbotCampaigns:
+    def estimateCampaign(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /viber/chatbots/campaigns/estimate
+        """
+        ...
+
+    def filterCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /viber/chatbots/campaigns/filter
+        """
+        ...
+
     def getCampaignRecipients(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /viber/chatbots/campaigns/recipients
 
@@ -5374,6 +5754,11 @@ class _ViberChatbotCampaigns:
 
         Params:
           id: string [query] (required)
+        """
+        ...
+
+    def getCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /viber/chatbots/campaigns
         """
         ...
 
@@ -5552,6 +5937,39 @@ class _ViberChatbotContacts:
         ...
 
 class _ViberChatbotFlows:
+    def createFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /viber/chatbots/flows/create
+        """
+        ...
+
+    def getFlow(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /viber/chatbots/flows/get
+
+        Params:
+          bot_id: string [query] (required)
+          flow_id: string [query] (required)
+        """
+        ...
+
+    def getFlowBlockSchema(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /viber/chatbots/flows/blockSchema
+
+        Params:
+          type: string [query] (required)
+          kinds: string [query]
+          action: string [query]
+          v: int [query]
+        """
+        ...
+
+    def getFlowSchema(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /viber/chatbots/flows/schema
+
+        Params:
+          v: int [query]
+        """
+        ...
+
     def getFlows(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /viber/chatbots/flows
 
@@ -5567,6 +5985,11 @@ class _ViberChatbotFlows:
 
     def runFlowByTrigger(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /viber/chatbots/flows/runByTrigger
+        """
+        ...
+
+    def updateFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /viber/chatbots/flows/update
         """
         ...
 
@@ -5589,6 +6012,11 @@ class _ViberChatbotTriggers:
         ...
 
 class _ViberChatbotVariables:
+    def createVariable(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /viber/chatbots/variables/create
+        """
+        ...
+
     def getVariables(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /viber/chatbots/variables
 
@@ -5840,6 +6268,14 @@ class _WhatsappAccount:
         ...
 
 class _WhatsappBots:
+    def getBotRoutingRoles(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /whatsapp/bots/routingRoles
+
+        Params:
+          bot_id: string [query] (required)
+        """
+        ...
+
     def getBotStatistics(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /whatsapp/bots/statistics
 
@@ -5854,6 +6290,16 @@ class _WhatsappBots:
         ...
 
 class _WhatsappCampaigns:
+    def estimateCampaign(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /whatsapp/campaigns/estimate
+        """
+        ...
+
+    def filterCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /whatsapp/campaigns/filter
+        """
+        ...
+
     def getCampaignRecipients(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /whatsapp/campaigns/recipients
 
@@ -5867,6 +6313,11 @@ class _WhatsappCampaigns:
 
         Params:
           id: string [query] (required)
+        """
+        ...
+
+    def getCampaigns(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /whatsapp/campaigns
         """
         ...
 
@@ -6033,8 +6484,18 @@ class _WhatsappContacts:
         """
         ...
 
+    def passContactThread(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /whatsapp/contacts/passThread
+        """
+        ...
+
     def reactToMessage(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /whatsapp/contacts/react
+        """
+        ...
+
+    def releaseContactThread(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /whatsapp/contacts/releaseThread
         """
         ...
 
@@ -6094,6 +6555,39 @@ class _WhatsappContacts:
         ...
 
 class _WhatsappFlows:
+    def createFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /whatsapp/flows/create
+        """
+        ...
+
+    def getFlow(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /whatsapp/flows/get
+
+        Params:
+          bot_id: string [query] (required)
+          flow_id: string [query] (required)
+        """
+        ...
+
+    def getFlowBlockSchema(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
+        """GET /whatsapp/flows/blockSchema
+
+        Params:
+          type: string [query] (required)
+          kinds: string [query]
+          action: string [query]
+          v: int [query]
+        """
+        ...
+
+    def getFlowSchema(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """GET /whatsapp/flows/schema
+
+        Params:
+          v: int [query]
+        """
+        ...
+
     def getFlows(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /whatsapp/flows
 
@@ -6109,6 +6603,11 @@ class _WhatsappFlows:
 
     def runFlowByTrigger(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
         """POST /whatsapp/flows/runByTrigger
+        """
+        ...
+
+    def updateFlow(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /whatsapp/flows/update
         """
         ...
 
@@ -6158,6 +6657,11 @@ class _WhatsappTriggers:
         ...
 
 class _WhatsappVariables:
+    def createVariable(self, params: dict[str, Any] | None = ...) -> dict[str, Any] | list[Any]:
+        """POST /whatsapp/variables/create
+        """
+        ...
+
     def getVariables(self, params: dict[str, Any]) -> dict[str, Any] | list[Any]:
         """GET /whatsapp/variables
 

@@ -1,6 +1,6 @@
 """Operation map fragment for "whatsapp" — GENERATED, do not edit by hand.
 
-Regenerate with the sdk-generator. 51 operations.
+Regenerate with the sdk-generator. 63 operations.
 """
 
 OPERATIONS = {
@@ -8,6 +8,11 @@ OPERATIONS = {
         'method': 'GET',
         'path': '/whatsapp/account',
         'params': {},
+    },
+    'whatsapp.bots.getBotRoutingRoles': {
+        'method': 'GET',
+        'path': '/whatsapp/bots/routingRoles',
+        'params': {'bot_id': 'string!'},
     },
     'whatsapp.bots.getBotStatistics': {
         'method': 'GET',
@@ -19,6 +24,16 @@ OPERATIONS = {
         'path': '/whatsapp/bots',
         'params': {},
     },
+    'whatsapp.campaigns.estimateCampaign': {
+        'method': 'POST',
+        'path': '/whatsapp/campaigns/estimate',
+        'params': {},
+    },
+    'whatsapp.campaigns.filterCampaigns': {
+        'method': 'POST',
+        'path': '/whatsapp/campaigns/filter',
+        'params': {},
+    },
     'whatsapp.campaigns.getCampaignRecipients': {
         'method': 'GET',
         'path': '/whatsapp/campaigns/recipients',
@@ -28,6 +43,11 @@ OPERATIONS = {
         'method': 'GET',
         'path': '/whatsapp/campaigns/report',
         'params': {'id': 'string!'},
+    },
+    'whatsapp.campaigns.getCampaigns': {
+        'method': 'GET',
+        'path': '/whatsapp/campaigns',
+        'params': {},
     },
     'whatsapp.campaigns.sendCampaign': {
         'method': 'POST',
@@ -154,9 +174,19 @@ OPERATIONS = {
         'path': '/whatsapp/contacts/openChat',
         'params': {},
     },
+    'whatsapp.contacts.passContactThread': {
+        'method': 'POST',
+        'path': '/whatsapp/contacts/passThread',
+        'params': {},
+    },
     'whatsapp.contacts.reactToMessage': {
         'method': 'POST',
         'path': '/whatsapp/contacts/react',
+        'params': {},
+    },
+    'whatsapp.contacts.releaseContactThread': {
+        'method': 'POST',
+        'path': '/whatsapp/contacts/releaseThread',
         'params': {},
     },
     'whatsapp.contacts.sendMessage': {
@@ -214,6 +244,26 @@ OPERATIONS = {
         'path': '/whatsapp/contacts/updateNote',
         'params': {},
     },
+    'whatsapp.flows.createFlow': {
+        'method': 'POST',
+        'path': '/whatsapp/flows/create',
+        'params': {},
+    },
+    'whatsapp.flows.getFlow': {
+        'method': 'GET',
+        'path': '/whatsapp/flows/get',
+        'params': {'bot_id': 'string!', 'flow_id': 'string!'},
+    },
+    'whatsapp.flows.getFlowBlockSchema': {
+        'method': 'GET',
+        'path': '/whatsapp/flows/blockSchema',
+        'params': {'type': 'string!', 'kinds': 'string', 'action': 'string', 'v': 'int'},
+    },
+    'whatsapp.flows.getFlowSchema': {
+        'method': 'GET',
+        'path': '/whatsapp/flows/schema',
+        'params': {'v': 'int'},
+    },
     'whatsapp.flows.getFlows': {
         'method': 'GET',
         'path': '/whatsapp/flows',
@@ -227,6 +277,11 @@ OPERATIONS = {
     'whatsapp.flows.runFlowByTrigger': {
         'method': 'POST',
         'path': '/whatsapp/flows/runByTrigger',
+        'params': {},
+    },
+    'whatsapp.flows.updateFlow': {
+        'method': 'POST',
+        'path': '/whatsapp/flows/update',
         'params': {},
     },
     'whatsapp.tags.getTags': {
@@ -253,6 +308,11 @@ OPERATIONS = {
         'method': 'GET',
         'path': '/whatsapp/triggers',
         'params': {'bot_id': 'string!'},
+    },
+    'whatsapp.variables.createVariable': {
+        'method': 'POST',
+        'path': '/whatsapp/variables/create',
+        'params': {},
     },
     'whatsapp.variables.getVariables': {
         'method': 'GET',

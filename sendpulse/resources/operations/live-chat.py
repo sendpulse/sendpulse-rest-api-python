@@ -1,6 +1,6 @@
 """Operation map fragment for "live-chat" — GENERATED, do not edit by hand.
 
-Regenerate with the sdk-generator. 37 operations.
+Regenerate with the sdk-generator. 43 operations.
 """
 
 OPERATIONS = {
@@ -159,6 +159,26 @@ OPERATIONS = {
         'path': '/live-chat/contacts/updateNote',
         'params': {},
     },
+    'live-chat.flows.createFlow': {
+        'method': 'POST',
+        'path': '/live-chat/flows/create',
+        'params': {},
+    },
+    'live-chat.flows.getFlow': {
+        'method': 'GET',
+        'path': '/live-chat/flows/get',
+        'params': {'bot_id': 'string!', 'flow_id': 'string!'},
+    },
+    'live-chat.flows.getFlowBlockSchema': {
+        'method': 'GET',
+        'path': '/live-chat/flows/blockSchema',
+        'params': {'type': 'string!', 'kinds': 'string', 'action': 'string', 'v': 'int'},
+    },
+    'live-chat.flows.getFlowSchema': {
+        'method': 'GET',
+        'path': '/live-chat/flows/schema',
+        'params': {'v': 'int'},
+    },
     'live-chat.flows.getFlows': {
         'method': 'GET',
         'path': '/live-chat/flows',
@@ -174,6 +194,11 @@ OPERATIONS = {
         'path': '/live-chat/flows/runByTrigger',
         'params': {},
     },
+    'live-chat.flows.updateFlow': {
+        'method': 'POST',
+        'path': '/live-chat/flows/update',
+        'params': {},
+    },
     'live-chat.tags.getTags': {
         'method': 'GET',
         'path': '/live-chat/tags',
@@ -183,6 +208,11 @@ OPERATIONS = {
         'method': 'GET',
         'path': '/live-chat/triggers',
         'params': {'bot_id': 'string!'},
+    },
+    'live-chat.variables.createVariable': {
+        'method': 'POST',
+        'path': '/live-chat/variables/create',
+        'params': {},
     },
     'live-chat.variables.getVariables': {
         'method': 'GET',
